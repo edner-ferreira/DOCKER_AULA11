@@ -1,0 +1,19 @@
+services:
+  app:
+    image: nginx
+    ports:
+      - "8081:8081"
+  
+  db:
+    image: postgres
+    environment:
+      POSTGRES_DB: fatec
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql
+  
+volumes:
+  db_data:
